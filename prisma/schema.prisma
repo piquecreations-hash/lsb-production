@@ -1,0 +1,31 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("POSTGRES_PRISMA_URL")
+}
+
+model Lesson {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String   @default("Untitled Lesson")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  blocks    Block[]
+
+  @@index([userId])
+}
+
+model Block {
+  id       String @id @default(cuid())
+  title    String @default("")
+  body     String @default("")
+  minutes  Int    @default(5)
+  order    Int    @default(0)
+  section  String @default("core")
+  lessonId String
+  lesson   Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+}

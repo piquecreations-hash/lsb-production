@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f5f2ec;
+  --surface: #ffffff;
+  --surface2: #f0ede6;
+  --border: #d8d2c8;
+  --border-strong: #b5ae9e;
+  --text: #1a1814;
+  --text-muted: #6b6456;
+  --accent: #2d5a27;
+  --accent-light: #e8f0e6;
+  --intro-color: #1a4a6b;
+  --intro-bg: #e8f2f9;
+  --core-color: #2d5a27;
+  --core-bg: #e8f0e6;
+  --closing-color: #7a3b1e;
+  --closing-bg: #f5eae0;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'DM Mono', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-mono);
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; }
+textarea { font-family: var(--font-mono); font-size: 12px; resize: vertical; }
+button { font-family: var(--font-mono); cursor: pointer; }
+input { font-family: var(--font-mono); }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--surface2); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
